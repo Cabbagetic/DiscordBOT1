@@ -139,3 +139,6 @@ Command         →        Description
 - [x] Add issues while Overfeeding (such as vomiting, acidity, fatigue, radiations, slow behaviour, sleepy, inactive even though online, anxiety, abnormal behaviour)
 - [ ] Add cures for overfeeding and the radioactivities
 - [ ] Add channel configurable command so the bot doesn't send its death scenes on discord's welcoming messages place of a discord server
+- [ ] Add the invitation url of this bot which is hosted by its developer
+- [ ] Add poop, 💩 etc unhygine things for humans so if someone feed these to the bot, the humans doesn't feel bad
+- [ ] Add option so server admins can set the bot's all functions to work isolated or sync with globally
