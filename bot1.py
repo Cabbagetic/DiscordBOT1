@@ -21,7 +21,7 @@ from dotenv import load_dotenv
 load_dotenv()
 start_time = time.time()
 TRUSTED_USERS = [int(i) for i in os.getenv("TRUSTED_USERS", "").split(",") if i]
-version = demo_0.6
+version = "demo_0.6"
 
 #This dynamically pulls prefix from .env and defaults to '!' if missing.
 BOT_PREFIX = os.getenv("COMMAND_PREFIX", "!")
@@ -208,7 +208,7 @@ async def on_ready():
     print("This is free software under the GNU GPLv3; you are")
     print("welcome to redistribute it under certain conditions.")
     print("--------------------------------------------------")
-    print("code update version:",version)
+    print("version:",version)
     print(f'✅ Logged in as {bot.user.name}. Everything is loaded and ready for action!')
 
     async with aiosqlite.connect("bot_stats.db") as db:
