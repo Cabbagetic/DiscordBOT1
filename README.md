@@ -14,67 +14,6 @@ A feature-rich Discord pet and utility bot built with Python and discord.py, nat
 
 ---
 
-## 🛠️ Installation & Setup Instructions
-
-### 1. Prerequisites (Termux setup)
-Update your platform and install Python alongside dependencies tailored for database execution:
-```bash
-pkg update && pkg upgrade
-pkg install python
-pip install discord.py python-dotenv aiosqlite
-```
-
-### 2. Configuration (`.env`)
-Create an environment variable configuration file to store your credentials securely:
-```bash
-nano .env
-```
-
-Paste the configuration grid and adjust variables according to your active environment:
-```txt
-DISCORD_TOKEN=YOUR_BOT_TOKEN_HERE
-TRUSTED_USERS=YOUR_USER_ID, ANOTHER_USER_ID
-COMMAND_PREFIX=!
-```
-
-**Tip:** _To save files modified using nano, press_ `Ctrl + X`, _press_ `Y` _and confirm with_ `Enter`_._
-
-### 3. Creating the Auto-Restart Script (`start.sh`)
-This bash wrapper acts as a supervisor to keep your execution environment running seamlessly.
-1. Create the runtime file:
-```bash
-nano start.sh
-```
-2. Insert the following operational control structure (ensure your main file matches the specified runtime name, e.g. `bot1.py`):
-```bash
-#!/bin/bash
-while true
-do
-    echo "Starting Bot Execution Flow..."
-    python bot1.py
-    status=$?
-    if [ $status -eq 0 ]; then
-        echo "✅ Bot stopped manually via exit code 0. Goodbye!"
-        break
-    else
-        echo "🔄 Runtime crashed or triggered restart. Re-spinning in 3 seconds..."
-        sleep 3
-    fi
-done
-```
-
-**Tip:** _To save files modified using nano, press_ `Ctrl + X`, _press_ `Y` _and confirm with_ `Enter`_._
-
-3. Inject executable context permissions into your shell wrapper before starting:
-```bash
-chmod +x start.sh
-```
-
-## 🚀 Deployment Execution
-Instead of calling the Python runtime engine directly, pass terminal controls to the auto-supervisor layer:
-```bash
-./start.sh
-```
 
 ## 🎮 Command Index
 All commands naturally adhere to your specified context variables configured inside the .env container file (e.g. !command).
@@ -122,8 +61,6 @@ Command         →        Description
 
 ---
 
-**🔋 Note on Battery Command:** Requires both cli, the native terminal package, (`pkg install termux-api`) and the corresponding Termux:API system app to be cleanly installed on the target device.
-**Example:** _if you have installed you current_ [Termux App](https://github.com/termux/termux-app/releases/latest) _from the official Termux GitHub, you should have installed the_ [Termux:API](https://github.com/termux/termux-api/releases/latest) _App from their official GitHub as well._
 
 ## 📝 Roadmap & Completed Tasks
 - [x] Integrate safe background thread management via asynchronous tasks.
